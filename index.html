@@ -705,4 +705,18 @@ html body section[data-scene="08"] .illustrated-copy:not(#q1):not(#q2){margin-to
 html body section.illustrated-scene[data-scene="08"] > .wrap.illustrated-wrap{padding-inline:22px!important}
 }
 </style>
+<script>
+(()=>{if(window.parent===window||new URLSearchParams(location.search).get('embed')!=='1')return;
+let origin;try{origin=new URL(document.referrer).origin}catch{return}if(!/^https?:/.test(origin))return;
+const send=(type,data={})=>parent.postMessage({type:'ai-phone-call-'+type,...data},origin);
+const css=document.createElement('style');css.textContent='html{scrollbar-width:none!important;scroll-behavior:auto!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}';document.head.append(css);
+let last=0;function height(){const h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);if(h!==last){last=h;send('height',{height:h})}}
+addEventListener('message',e=>{if(e.source!==parent||e.origin!==origin)return;const d=e.data||{};if(d.type==='ai-phone-call-request-height'){last=0;height()}else if(d.type==='ai-phone-call-set-scroll'&&Number.isFinite(d.y)){window.scrollTo({top:d.y,behavior:'instant'})}});
+addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();send('wheel',{deltaY:e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)})},{passive:false});
+let touch=null;addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0].clientY:null},{passive:true});addEventListener('touchmove',e=>{if(touch===null||e.touches.length!==1)return;const y=e.touches[0].clientY;const dy=touch-y;touch=y;if(Math.abs(dy)>0){e.preventDefault();send('wheel',{deltaY:dy})}},{passive:false});addEventListener('touchend',()=>touch=null,{passive:true});
+const native=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(options){send('jump',{y:this.getBoundingClientRect().top+scrollY})};
+addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea,select,button,[contenteditable]'))return;const d={ArrowDown:60,ArrowUp:-60,PageDown:innerHeight*.85,PageUp:-innerHeight*.85,' ':innerHeight*.85}[e.key];if(d){e.preventDefault();send('wheel',{deltaY:d})}});
+new ResizeObserver(height).observe(document.body);addEventListener('resize',height);addEventListener('load',height);document.fonts?.ready.then(height);height();setTimeout(height,500);
+})();
+</script>
 </body></html>
