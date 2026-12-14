@@ -2,7 +2,7 @@
 (()=>{
  const script=document.currentScript,target=document.getElementById('ai-phone-call');
  if(!script||!target||target.dataset.loaded)return;target.dataset.loaded='1';
- const src=new URL('index.html',script.src);src.searchParams.set('embed','1');src.searchParams.set('v','22');const origin=src.origin;
+ const src=new URL('index.html',script.src);src.searchParams.set('embed','1');src.searchParams.set('v','23');const origin=src.origin;
  const frame=document.createElement('iframe');frame.src=src.href;frame.title='AI 전화 비서 | 아시아경제 비주얼뉴스';frame.loading='eager';frame.setAttribute('allow','fullscreen; autoplay');frame.setAttribute('scrolling','no');
  frame.style.cssText='display:block;position:fixed;top:0;left:0;width:100vw;height:100vh;border:0;margin:0;padding:0;background:#111412;z-index:50;visibility:hidden;pointer-events:none';document.body.appendChild(frame);
  target.style.cssText='display:block!important;position:relative!important;box-sizing:border-box!important;width:100vw!important;max-width:none!important;min-width:0!important;height:100vh!important;min-height:100vh!important;margin:0!important;padding:0!important;float:none!important;clear:both!important;overflow:visible!important';
